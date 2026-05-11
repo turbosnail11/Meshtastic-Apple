@@ -225,6 +225,9 @@ private struct FormattingComposeArea: View {
 							.font(.largeTitle)
 							.foregroundColor(.accentColor)
 					}
+					#if targetEnvironment(macCatalyst)
+					.keyboardShortcut(.return, modifiers: [])
+					#endif
 				}
 			}
 			.padding(15)
@@ -256,15 +259,6 @@ private struct FormattingComposeArea: View {
 				}
 			}
 		}
-		#if targetEnvironment(macCatalyst)
-		.onKeyPress(.return) { keyPress in
-			if keyPress.modifiers.contains(.shift) {
-				return .ignored
-			}
-			onSend()
-			return .handled
-		}
-		#endif
 	}
 
 	private var toolbarContent: some View {
